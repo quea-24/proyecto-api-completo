@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Sistema de Usuarios</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-menu">
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="registro.html">Registro</a></li>
+            <li><a href="usuarios.html">Usuarios</a></li>
+        </ul>
+    </nav>
+  </header>
+  <main class="contenedor">
+    <h2>Acceso al Sistema</h2>
+    <div id="error-login"></div>
+    <form id="form-login" class="formulario">
+        <div class="campo">
+            <label>Usuario</label>
+            <input type="text" id="usuario" required>
+        </div>
+        <div class="campo">
+            <label>Contraseña</label>
+            <!-- FIX: id era "contrasena" pero el JS buscaba "password" -->
+            <input type="password" id="password" required>
+        </div>
+        <button type="submit" class="boton">Ingresar</button>
+    </form>
+    <div class="volver-flex">
+        <a href="registro.html" class="enlace">¿No tienes cuenta? Regístrate</a>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <p>&copy; 2026 - API REST + Frontend JavaScript</p>
+  </footer>
+
+  <!-- FIX: era "app.js" (no existe); el archivo correcto es "api.js" -->
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    if (Auth.isAuthenticated()) {
+        window.location.href = 'usuarios.html';
+    }
+    document.getElementById('form-login').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const usuario = document.getElementById('usuario').value;
+        const password = document.getElementById('password').value;
+        const result = await Auth.login(usuario, password);
+        if (result.success) {
+            window.location.href = 'usuarios.html';
+        } else {
+            document.getElementById('error-login').innerHTML =
+                `<div class="mensaje-error">${result.error}</div>`;
+        }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil de Usuario</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav-menu">
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="registro.html">Registro</a></li>
+                <li><a href="usuarios.html">Usuarios</a></li>
+                <li><a href="#" id="btn-logout" class="cerrar-sesion">Cerrar Sesión</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main class="contenedor">
+        <h1>Perfil de Usuario</h1>
+        <div id="perfil-container"></div>
+        
+        <div class="volver">
+            <a href="usuarios.html" class="enlace">← Volver a la lista</a>
+        </div>
+    </main>
+    
+    <footer class="site-footer">
+        <p>&copy; 2026 - API REST + Frontend JavaScript</p>
+    </footer>
+    
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/usuarios.js"></script>
+    <script>
+        if (!Auth.isAuthenticated()) {
+            window.location.href = 'login.html';
+        }
+        
+        const urlParams = new URLSearchParams(window.location.search);
+        const id = urlParams.get('id');
+        
+        if (id) {
+            Usuarios.cargarPerfil(id);
+        } else {
+            window.location.href = 'usuarios.html';
+        }
+        
+        document.getElementById('btn-logout').addEventListener('click', (e) => {
+            e.preventDefault();
+            Auth.logout();
+        });
+    </script>
+</body>
+</html>

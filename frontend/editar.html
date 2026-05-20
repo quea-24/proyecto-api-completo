@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Usuario</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav-menu">
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="registro.html">Registro</a></li>
+                <li><a href="usuarios.html">Usuarios</a></li>
+                <li><a href="#" id="btn-logout" class="cerrar-sesion">Cerrar Sesión</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main class="contenedor">
+        <h1>Editar Usuario</h1>
+        <div id="error-container"></div>
+        <div id="editar-container"></div>
+    </main>
+    
+    <footer class="site-footer">
+        <p>&copy; 2026 - API REST + Frontend JavaScript</p>
+    </footer>
+    
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/usuarios.js"></script>
+    <script>
+        if (!Auth.isAuthenticated()) {
+            window.location.href = 'login.html';
+        }
+        
+        const urlParams = new URLSearchParams(window.location.search);
+        const id = urlParams.get('id');
+        
+        if (!id) {
+            window.location.href = 'usuarios.html';
+        }
+        
+        let usuarioActual = null;
+        
+        async function cargarEdicion() {
+            try {
+                const response = await API.get(`usuarios/${id}`);
+                usuarioActual = response.data;
+                renderFormulario(usuarioActual);
+            } catch (error) {
+                document.getElementById('error-container').innerHTML = 
+                    `<div class="mensaje-error">Error al cargar usuario: ${error.message}</div>`;
+            }
+        }
+        
+        function renderFormulario(usuario) {
+            const container = document.getElementById('editar-container');
+            container.innerHTML = `
+                <form id="form-editar" class="formulario">
+                    <input type="hidden" name="id" value="${usuario.id}">
+                    <div class="campo">
+                        <label>Usuario:</label>
+                        <input type="text" name="usuario" value="${Usuarios.escapeHtml(usuario.usuario)}" required>
+                    </div>
+                    <div class="campo">
+                        <label>Email:</label>
+                        <input type="email" name="email" value="${Usuarios.escapeHtml(usuario.email)}" required>
+                    </div>
+                    <div class="campo">
+                        <label>Nueva Contraseña (opcional):</label>
+                        <input type="password" name="password" placeholder="Dejar vacío para no cambiar">
+                    </div>
+                    <div class="volver-flex">
+                        <button type="submit" class="boton">Actualizar</button>
+                        <a href="usuarios.html" class="enlace">Cancelar</a>
+                    </div>
+                </form>
+            `;
+            
+            document.getElementById('form-editar').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const formData = new FormData(e.target);
+                const data = {
+                    usuario: formData.get('usuario'),
+                    email: formData.get('email'),
+                    password: formData.get('password') || undefined
+                };
+                
+                try {
+                    await API.put(`usuarios/${id}`, data);
+                    alert('Usuario actualizado correctamente');
+                    window.location.href = 'usuarios.html';
+                } catch (error) {
+                    document.getElementById('error-container').innerHTML = 
+                        `<div class="mensaje-error">${error.message}</div>`;
+                    setTimeout(() => {
+                        document.getElementById('error-container').innerHTML = '';
+                    }, 5000);
+                }
+            });
+        }
+        
+        cargarEdicion();
+        
+        document.getElementById('btn-logout').addEventListener('click', (e) => {
+            e.preventDefault();
+            Auth.logout();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio - Sistema de Usuarios</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav-menu">
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="registro.html">Registro</a></li>
+                <li><a href="usuarios.html">Usuarios</a></li>
+                <li id="logout-link" style="display: none;"><a href="#" id="btn-logout" class="btn">Cerrar Sesión</a></li>
+                <li id="login-link"><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="contenedor">
+        <section>
+            <h2>API REST + Frontend JavaScript</h2>
+            <p>backend: PHP MVC + POO + PDO | frontend: HTML/CSS/JS</p>
+        </section>
+        <section>
+            <h2 class="text-center">Características</h2>
+            <div class="caracteristicas-grid">
+                <div class="caracteristica-card">
+                    <h3 class="caracteristica-titulo">Backend</h3>
+                    <ul class="caracteristica-lista">
+                        <li>API REST</li>
+                        <li>JSON responses</li>
+                        <li>Autenticación con Token</li>
+                        <li>CRUD Completo</li>
+                    </ul>
+                </div>
+                <div class="caracteristica-card">
+                    <h3 class="caracteristica-titulo">Frontend</h3>
+                    <ul class="caracteristica-lista">
+                        <li>HTML5 Semántico</li>
+                        <li>CSS3 con Flexbox</li>
+                        <li>JavaScript Fetch API</li>
+                        <li>Sin frameworks externos</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <p>&copy; 2026 - API REST + Frontend JavaScript</p>
+    </footer>
+
+    <!-- FIX: era "app.js" (no existe); el archivo correcto es "api.js" -->
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        if (Auth.isAuthenticated()) {
+            document.getElementById('logout-link').style.display = 'list-item';
+            document.getElementById('login-link').style.display = 'none';
+        } else {
+            document.getElementById('logout-link').style.display = 'none';
+            document.getElementById('login-link').style.display = 'list-item';
+        }
+
+        document.getElementById('btn-logout')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            Auth.logout();  // FIX: faltaban los paréntesis — era Auth.logout sin ()
+        });
+    </script>
+</body>
+</html>
